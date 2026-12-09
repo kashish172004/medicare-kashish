@@ -10,3 +10,5 @@ const pool = new Pool({
 });
 
 module.exports = pool;
+
+postgresql://PostgreSQL._owner:npg_RDIQJ0bCn7vc@ep-purple-water-bi1gdh9x-pooler.c-5.ap-southeast-1.aws.neon.tech/PostgreSQL.?sslmode=require&channel_binding=require
