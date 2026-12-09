@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL = "https://medicare-kashish.onrender.com/api";
 
 // Save authentication token
 export function saveToken(token) {
