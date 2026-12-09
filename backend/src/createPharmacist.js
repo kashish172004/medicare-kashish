@@ -1,3 +1,4 @@
+
 const bcrypt = require("bcryptjs");
 const pool = require("./db");
 
@@ -9,7 +10,10 @@ async function createPharmacist() {
       `INSERT INTO users
        (full_name, email, password_hash, phone, role)
        VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (email) DO NOTHING
+       ON CONFLICT (email)
+       DO UPDATE SET
+         password_hash = EXCLUDED.password_hash,
+         role = EXCLUDED.role
        RETURNING id, full_name, email, role`,
       [
         "Demo Pharmacist",
@@ -20,9 +24,9 @@ async function createPharmacist() {
       ]
     );
 
-    console.log(result.rows[0] || "Pharmacist account already exists");
+    console.log("Pharmacist account updated:", result.rows[0]);
   } catch (error) {
-    console.error(error.message);
+    console.error(error);
   } finally {
     await pool.end();
   }
